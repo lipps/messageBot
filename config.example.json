@@ -1,0 +1,39 @@
+{
+  "wechat_exe_path": "C:/Program Files (x86)/Tencent/WeChat/WeChat.exe",
+  "poll_interval_seconds": 60,
+  "recent_message_limit": 30,
+  "database_path": "data/messages.db",
+  "daily_summary_hour": 9,
+  "screenshot_dir": "screens",
+  "conversation_list_search_depth": 6,
+  "unread_markers": ["未读", "未读消息", "(未读)", "未读条数", "New"],
+  "debug_dump_controls": false,
+  "rules": [
+    {
+      "name": "紧急关键词",
+      "keywords": ["紧急", "异常"],
+      "requires_all": false,
+      "regex": [],
+      "webhooks": ["wx_alarm"],
+      "cooldown_seconds": 60
+    },
+    {
+      "name": "报错监控",
+      "keywords": [],
+      "requires_all": false,
+      "regex": ["错误码\\s*:\\s*\\d+"],
+      "webhooks": ["feishu_ops"],
+      "cooldown_seconds": 300
+    }
+  ],
+  "notifiers": {
+    "wx_alarm": {
+      "type": "wechat_work",
+      "webhook": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx"
+    },
+    "feishu_ops": {
+      "type": "feishu",
+      "webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/xxxx"
+    }
+  }
+}
